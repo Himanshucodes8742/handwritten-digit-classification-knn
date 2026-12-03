@@ -88,3 +88,75 @@ Four different values of K were evaluated to study the effect of hyperparameter 
 This project demonstrates the application of machine learning algorithms to handwritten digit classification. It explores the impact of hyperparameter selection and compares KNN with Logistic Regression using the same training and testing datasets.
 
 Developed as part of the SkillMe Machine Learning Virtual Internship — Week 1.
+
+
+## Week 2 — Compare Models and Learn from Mistakes
+
+### Objective
+
+Compare multiple machine learning classifiers using 5-fold cross-validation, investigate the effect of feature scaling and hyperparameter tuning, analyze classification errors, and extend handwritten digit recognition to the MNIST dataset.
+
+### Models Implemented
+
+- Logistic Regression
+- K-Nearest Neighbors
+- Support Vector Machine
+- Random Forest
+
+### Cross-Validation Results
+
+| Model | Mean CV Accuracy |
+|---|---|
+| Logistic Regression | [0.953363] |
+| KNN | [0.983292] |
+| SVM | [0.986082] |
+| Random Forest | [0.973555] |
+
+### Feature Scaling and Hyperparameter Tuning
+
+StandardScaler was evaluated using a Scikit-learn Pipeline to prevent data leakage during cross-validation. GridSearchCV was used to investigate different hyperparameter configurations.
+
+- Best classifier: [SVM]
+- Accuracy before scaling: [98.61%]
+- Accuracy after scaling: [97.77%]
+- Final cross-validation accuracy: [99.17%]
+- Final Digits test accuracy: [98.61%]
+
+### Error Analysis
+
+A confusion matrix and a gallery of misclassified images were used to investigate model performance.
+
+- Most frequently confused digits: [7 and 9]
+- Number of incorrect predictions: [5]
+
+### MNIST Classification
+
+The selected classifier was trained on a randomly selected, stratified subset of the MNIST training dataset.
+
+- Image dimensions: 28 × 28 pixels
+- Features: 784
+- Training samples: 10,000
+- Testing samples: 10,000
+- Pixel normalization: 0–1
+- MNIST test accuracy: [96.92%]
+
+### Model Persistence
+
+The trained MNIST model was saved using Joblib as `digit_model.joblib` and tested in a fresh notebook.
+
+The model expects a flattened 784-feature image with pixel values normalized between 0 and 1.
+
+The saved model supports probability predictions and can be reused in a handwritten digit recognition web application.
+
+### Key Learnings
+
+- Fair model comparison using cross-validation
+- Prevention of data leakage using pipelines
+- Feature scaling and hyperparameter optimization
+- Confusion matrix and misclassification analysis
+- Working with higher-dimensional image datasets
+- Saving and reusing trained machine learning models
+
+### Next Step
+
+Develop an interactive handwritten digit recognition web application using Gradio in Week 3.
