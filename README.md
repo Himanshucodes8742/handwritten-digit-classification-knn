@@ -160,3 +160,63 @@ The saved model supports probability predictions and can be reused in a handwrit
 ### Next Step
 
 Develop an interactive handwritten digit recognition web application using Gradio in Week 3.
+
+
+## Week 3 — Draw-a-Digit Web App with Gradio
+
+### Objective
+
+Deploy the trained MNIST classifier as an interactive web application that recognizes handwritten digits from drawings and uploaded images.
+
+### Features
+
+- Interactive drawing canvas.
+- Handwritten digit image upload.
+- Top-three predictions with classification probabilities.
+- Automatic grayscale conversion and background detection.
+- Image resizing and pixel normalization.
+- Optional digit cropping and centering.
+- Friendly error handling for blank inputs and invalid images.
+- Reuse of the previously trained MNIST model.
+
+### Image Preprocessing Pipeline
+
+User Input → Grayscale Conversion → Background Detection and Inversion → Optional Cropping and Centering → 28 × 28 Image → Normalization → 784 Features → Model Prediction
+
+### Real-World Accuracy
+
+The application was evaluated using 20 manually drawn digits, with two drawings per digit class.
+
+| Configuration | Correct Predictions | Accuracy |
+|---|---|---|
+| Without centering | [14]/20 | [70]% |
+| With centering | [17]/20 | [85]% |
+
+### Run the Application
+
+Install the required dependencies:
+
+`pip install -r requirements.txt`
+
+Start the application:
+
+`python app (2).py`
+
+Ensure that `digit_model.joblib` is present in the same directory as `app.py`.
+
+### Technologies Used
+
+Python, Gradio, NumPy, Pillow, Scikit-learn, Joblib and Google Colab.
+
+### Key Learnings
+
+- Deploying trained machine learning models.
+- Processing real-world image inputs.
+- Building interactive ML interfaces.
+- Handling unexpected user inputs.
+- Displaying classification probabilities.
+- Understanding the difference between benchmark accuracy and real-world performance.
+
+### Next Step
+
+Extend the application with neural network-based handwritten digit recognition in Week 4.
