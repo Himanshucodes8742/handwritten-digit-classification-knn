@@ -220,3 +220,12 @@ Python, Gradio, NumPy, Pillow, Scikit-learn, Joblib and Google Colab.
 ### Next Step
 
 Extend the application with neural network-based handwritten digit recognition in Week 4.
+
+
+### Limitations and Error Analysis
+
+The model does not always classify manually drawn digits correctly due to variations in handwriting style, stroke thickness, digit size, and positioning.
+
+Real-world drawings differ from the standardized MNIST training images, which can reduce classification accuracy. Cropping and centering were introduced to address these differences.
+
+Future improvements include using Convolutional Neural Networks (CNNs) and data augmentation to improve generalization on real-world handwritten digits.
