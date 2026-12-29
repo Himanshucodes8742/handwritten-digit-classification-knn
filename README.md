@@ -229,3 +229,81 @@ The model does not always classify manually drawn digits correctly due to variat
 Real-world drawings differ from the standardized MNIST training images, which can reduce classification accuracy. Cropping and centering were introduced to address these differences.
 
 Future improvements include using Convolutional Neural Networks (CNNs) and data augmentation to improve generalization on real-world handwritten digits.
+
+
+## Week 4 — CNN Capstone and Dual-Model Deployment
+
+### Objective
+
+Extend the existing handwritten digit recognition application with a Convolutional Neural Network (CNN) and compare traditional machine learning with deep learning on benchmark and real-world handwritten images.
+
+### CNN Architecture
+
+- Input: 28 × 28 grayscale image
+- Conv2D: 32 filters, 3 × 3 kernel, ReLU
+- MaxPooling2D: 2 × 2
+- Conv2D: 64 filters, 3 × 3 kernel, ReLU
+- MaxPooling2D: 2 × 2
+- Flatten
+- Dense: 128 neurons, ReLU
+- Dropout: 0.3
+- Output: 10 neurons, Softmax
+
+### Training Configuration
+
+- Dataset: MNIST
+- Training samples: 54,000
+- Validation samples: 6,000
+- Test samples: 10,000
+- Epochs: 5
+- Batch size: 128
+- Optimizer: Adam
+- Loss function: Sparse Categorical Cross-Entropy
+
+### Final Performance Comparison
+
+| Model | MNIST Test Accuracy | Real-World Accuracy |
+|---|---|---|
+| Scikit-learn | [96.92]% | [90.2]% |
+| Convolutional Neural Network | [99.05]% | [96.45]% |
+
+Both models were evaluated on the same MNIST test set and the same 20 manually drawn digits. The CNN used more training images than the scikit-learn classifier, which should be considered when interpreting the performance difference.
+
+### Application Features
+
+- Interactive digit drawing canvas
+- Image upload functionality
+- Switch between CNN and traditional ML models
+- Display top-three classification probabilities
+- Automatic image preprocessing
+- Digit cropping and centering
+- Friendly error handling
+
+### Training Results
+
+![CNN Training Curves](cnn_training_curves.png)
+
+![Model Comparison](model_comparison.png)
+
+### How to Run Locally
+
+1. Clone this repository.
+2. Create and activate a Python virtual environment.
+3. Install dependencies using `pip install -r requirements.txt`.
+4. Ensure `digit_model.joblib` and `digit_cnn.keras` are present in the project directory.
+5. Run `python app.py`.
+6. Open the local Gradio URL displayed in the terminal.
+
+### Future Improvements
+
+- Data augmentation for handwriting variations.
+- Improved image centering and stroke normalization.
+- Experimentation with deeper CNN architectures.
+- Fashion-MNIST clothing classification.
+- Permanent cloud deployment.
+
+### Conclusion
+
+This four-week project demonstrates an end-to-end machine learning workflow, progressing from traditional image classification and model optimization to deep learning and interactive model deployment.
+
+Developed as part of the SkillMe Machine Learning Virtual Internship — VisionAI: Local Computer Vision & Multi-Modal Intelligence Studio.
